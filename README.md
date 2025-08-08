@@ -1,12 +1,14 @@
-Prueba Técnica - Godoy Córdoba
-Este proyecto es una aplicación web que consume datos de dos APIs públicas (Cat Facts y Giphy) y los muestra en una interfaz limpia. Además, gestiona un historial de búsquedas a través de un backend propio.
+Prueba Técnica - Godoy Cordoba
+Este proyecto es una aplicación web que consume datos de dos APIs públicas (Cat Facts y Giphy) y los muestra en una interfaz web limpia y funcional. La aplicación también gestiona un historial de búsquedas a través de un backend propio.
 
-Tecnologías Utilizadas
+Tecnologias
 Backend: .NET 9.0 (ASP.NET Core Web API)
+
+        - https://dotnet.microsoft.com/es-es/download
 
 Frontend: React
 
-Base de Datos: SQL Server (local)
+Base de Datos: SQL Server configurado para usar una base de datos local.
 
 Autenticación: JSON Web Tokens (JWT)
 
@@ -15,61 +17,62 @@ Estilos: CSS puro
 Gestión de Dependencias: NuGet (para .NET) y npm/Yarn (para React)
 
 Características
-Backend API
-GET /api/fact: Obtiene un dato aleatorio de la API Cat Facts.
+Backend API:
 
-GET /api/gif?query=...: Busca un GIF en la API Giphy usando las primeras tres palabras del dato de gato.
+GET /api/fact: Obtiene un dato aleatorio de Cat Fact API.
 
-GET /api/history: Muestra el historial de búsquedas (incluye dato completo, palabras clave, URL del GIF, y fecha).
+GET /api/gif?query=...: Busca un GIF en Giphy API usando las primeras 3 palabras del dato de gato.
 
-Autenticación JWT
-Todos los endpoints de la API (excepto el de token) requieren un token JWT válido.
+GET /api/history: Retorna el historial de búsquedas realizadas (dato completo, palabras clave, URL del GIF, fecha).
 
-Persistencia de Datos
-Almacena el historial de búsquedas en la base de datos.
+Autenticación JWT: Todos los endpoints de la API (excepto el de token) están protegidos y solicitan un token JWT válido.
 
-Frontend (React)
-Pestaña "Resultado Actual": Muestra el GIF a la izquierda y el dato de gato a la derecha.
+Persistencia de Datos: Almacena cada búsqueda en la base de datos.
 
-Pestaña "Historial": Muestra una tabla con la fecha, dato completo, palabras clave y URL del GIF.
+Frontend (React):
 
-Consumo de Token
-El frontend obtiene un token JWT al cargar la página y lo usa en las llamadas a la API protegida.
+Interfaz con dos pestañas: "Resultado Actual" y "Historial".
+
+Pestaña "Resultado Actual": Muestra el GIF a la izquierda y el dato de gato a la derecha, centrado verticalmente. Incluye un botón para refrescar solo el GIF sin cambiar el texto original.
+
+Pestaña "Historial": Muestra una tabla con la fecha, el dato completo, las palabras clave y la URL del GIF de todas las búsquedas previas.
+
+Consumo de Token: El frontend obtiene un token JWT automáticamente al cargar y lo usa en todas las llamadas a la API protegida.
 
 Requisitos Previos
-.NET SDK 8.0 o superior
 
-Node.js (LTS, versiones 18.x o 20.x)
+.NET SDK 8 o superior
 
-npm (versión 11.5.2)
+Node.js (LTS version, 18.x o 20.x)
+
+npm (versión npm utilizada: 11.5.2)
 
 Configuración e Instalación
+
 Backend
-Clonar el Repositorio:
 
-bash
-Copiar
-Editar
-git clone https://github.com/emilio268/PruebaTecnicaBackEnd
+1. Clonar el Repositorio
+   git clone https://github.com/emilio268/PruebaTecnicaBackEnd
+   cd PruebaTecnicaGodoy/PruebaTecnica
+
+2. Configuración del Backend (.NET)
+   Entrar a la ruta del proyecto
+
 cd PruebaTecnicaGodoy/PruebaTecnica
-Instalar Paquetes NuGet:
 
-bash
-Copiar
-Editar
+A. Instalación de Paquetes NuGet
+
 dotnet add package Microsoft.EntityFrameworkCore.SqlServer
 dotnet add package Microsoft.EntityFrameworkCore.Design
 dotnet add package Microsoft.AspNetCore.Authentication.JwtBearer
 dotnet add package System.IdentityModel.Tokens.Jwt
-dotnet add package Microsoft.Extensions.Configuration.Binder
-dotnet tool install --global dotnet-ef
-Configurar Base de Datos y API Keys:
+dotnet add package Microsoft.Extensions.Configuration.Binder # Generalmente ya incluido
+dotnet tool install --global dotnet-ef # Herramientas de EF Core para migraciones
 
-Edita el archivo appsettings.json:
+B. Configuración de la Base de Datos y APIs Sensibles
 
-json
-Copiar
-Editar
+appsettings.json: Abre el archivo /PruebaTecnica/appsettings.json y verifica las siguientes secciones:
+
 {
 "ConnectionStrings": {
 "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=PruebaTecnica;Trusted_Connection=True;MultipleActiveResultSets=true"
@@ -83,63 +86,70 @@ Editar
 "ApiKey": "voaNIOg1u7ONPbckzWK71C48YqCOkhVP"
 }
 }
-Aplicar Migraciones:
 
-bash
-Copiar
-Editar
+DefaultConnection: configurar la cadena de conexión a SQL Server.
+
+Jwt:Key: Clave secreta para firmar los tokens JWT.
+
+ApiKey Giphy: La clave de la API de Giphy.
+
+Variables de Entorno: Para anular los valores de appsettings.json y seguridad (Se dejan los valores predefinidos)
+
+Nota: Las variables de entorno son temporales en la sesión de terminal.
+
+C. Migraciones de Base de Datos
+Desde la carpeta del backend (PruebaTecnicaGodoy/PruebaTecnica), ejecutar los comandos para crear y aplicar las migraciones.
+
 dotnet ef migrations add InitialCreate
 dotnet ef database update
-Ejecutar el Backend:
 
-bash
-Copiar
-Editar
+D. Ejecutar el Backend
+Una vez configurado, ejecuta el backend:
+
 dotnet run
-El backend estará disponible en:
 
-http://localhost:5281
-
-https://localhost:7160
+El backend se iniciará, por defecto, en http://localhost:5281 y https://localhost:7160.
 
 Frontend
-Clonar el Repositorio:
 
-bash
-Copiar
-Editar
-git clone https://github.com/emilio268/PruebaTecnicaFront
-cd prueba-tecnica-godoy-front
-Instalar Dependencias:
+1. Clonar el Repositorio
+   git clone https://github.com/emilio268/PruebaTecnicaFront
+   cd prueba-tecnica-godoy-front
 
-bash
-Copiar
-Editar
+2. Configuración del Frontend (React)
+   Abrir una nueva terminal y navegar a la carpeta del proyecto de frontend:
+
+   - cd prueba-tecnica-godoy-front
+
+A. Instalación de Dependencias
+
 npm install
-Configurar Variables de Entorno:
 
-Crea un archivo .env con las variables necesarias.
+B. Configurar Variables de Entorno para Frontend (Enviadas por correo)
 
-Ejecutar el Frontend:
+.env
 
-bash
-Copiar
-Editar
-npm run dev # Usando Vite
-npm start # Usando React
-El frontend estará disponible en:
+C. Ejecutar el Frontend
+Desde la carpeta del frontend, iniciar la aplicación React:
 
-http://localhost:5173
+npm run dev #Con Vite
 
-http://localhost:3000
+npm start
+
+El frontend se iniciará, por defecto, en http://localhost:5173 (o http://localhost:3000).
+
+La aplicación intentará automáticamente obtener un token JWT del backend (/api/auth/token).
 
 Principios de Diseño
-Principios SOLID: Implementación de SRP (Responsabilidad Única) y DIP (Inversión de Dependencias).
 
-Modularización: Código dividido en componentes y servicios.
+Este proyecto se ha construido teniendo en cuenta:
 
-Manejo de Errores: Lógica básica para manejar errores y estados de carga.
+Principios SOLID: Especialmente la Responsabilidad Única (SRP) y la Inversión de Dependencias (DIP) mediante la inyección de dependencias.
+
+Modularización: Código dividido en componentes y servicios para facilitar el mantenimiento.
+
+Manejo de Errores: Inclusión de lógica básica de manejo de errores y estados de carga en el frontend.
 
 Variables de Entorno: Gestión de datos sensibles fuera del código fuente.
 
-Autenticación JWT: Seguridad en la API.
+Autenticación JWT: Implementación de una capa de seguridad para la API.
